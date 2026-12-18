@@ -115,9 +115,23 @@ public class DriveSubsystem extends SubsystemBase {
     m_rearRight.setDesiredState(states[3], false);
   }
 
-  /** Velocidades robot-relative actuales. PathPlanner las usa como feedback. */
+  /**
+   * Velocidades robot-relative reales, medidas con los encoders de los módulos. PathPlanner las
+   * usará como feedback (antes se regresaba lo que se mandó, no lo que el robot hacía de verdad).
+   */
   public ChassisSpeeds getRobotRelativeSpeeds() {
+    return DriveConstants.kDriveKinematics.toChassisSpeeds(getModuleStates());
+  }
+
+  /** Lo último que se le mandó al chasis. */
+  public ChassisSpeeds getCommandedSpeeds() {
     return m_lastChassisSpeeds;
+  }
+
+  private SwerveModuleState[] getModuleStates() {
+    return new SwerveModuleState[] {
+      m_frontLeft.getState(), m_frontRight.getState(), m_rearLeft.getState(), m_rearRight.getState()
+    };
   }
 
   /** Maneja con velocidades robot-relative en m/s y rad/s. Lo usa PathPlanner. */

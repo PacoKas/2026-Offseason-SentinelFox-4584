@@ -62,8 +62,8 @@ public class RobotContainer {
   }
 
   /**
-   * Control 1 (Xbox): motores 51 y 52. Mientras aprietas el botón gira; al soltarlo se queda
-   * retenido. Si aprietas los dos botones de un mismo eje, se cancelan y se queda retenido.
+   * Control 1 (Xbox): motores 51 (A/Y) y 52 (X/B). Mientras aprietas el botón gira; al soltarlo se
+   * queda retenido. Si aprietas los dos botones de un mismo eje, se cancelan y se queda retenido.
    */
   private void configureOperatorBindings() {
     var a = m_operatorController.a();
@@ -71,13 +71,13 @@ public class RobotContainer {
     var x = m_operatorController.x();
     var y = m_operatorController.y();
 
-    // A / B: motor 51
-    a.and(b.negate()).whileTrue(m_eje51.moverCommand(EjeConstants.kVelocidad51Rpm));
-    b.and(a.negate()).whileTrue(m_eje51.moverCommand(-EjeConstants.kVelocidad51Rpm));
+    // Motor 51: A hacia un lado, Y hacia el otro
+    a.and(y.negate()).whileTrue(m_eje51.moverCommand(EjeConstants.kVelocidad51Rpm));
+    y.and(a.negate()).whileTrue(m_eje51.moverCommand(-EjeConstants.kVelocidad51Rpm));
 
-    // X / Y: motor 52
-    x.and(y.negate()).whileTrue(m_eje52.moverCommand(EjeConstants.kVelocidad52Rpm));
-    y.and(x.negate()).whileTrue(m_eje52.moverCommand(-EjeConstants.kVelocidad52Rpm));
+    // Motor 52: X hacia un lado, B hacia el otro
+    x.and(b.negate()).whileTrue(m_eje52.moverCommand(EjeConstants.kVelocidad52Rpm));
+    b.and(x.negate()).whileTrue(m_eje52.moverCommand(-EjeConstants.kVelocidad52Rpm));
   }
 
   /** Comando que corre en autónomo. */
