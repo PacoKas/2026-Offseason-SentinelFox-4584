@@ -86,9 +86,29 @@ public final class Constants {
   public static final class OIConstants {
     /** Control 0: Xbox del driver (swerve). */
     public static final int kDriverControllerPort = 0;
-    /** Control 1: PS4 del operador (pendiente). */
+    /** Control 1: Xbox del operador (motores 51 y 52). */
     public static final int kOperatorControllerPort = 1;
     public static final double kDriveDeadband = 0.05;
+  }
+
+  /** Ejes de los SPARK MAX 51 y 52. Valores iniciales de prueba: ajustar con el mecanismo real. */
+  public static final class EjeConstants {
+    public static final int kMotor51CanId = 51;
+    public static final int kMotor52CanId = 52;
+
+    // RPM de la flecha del motor, sin aplicar reducción.
+    public static final double kVelocidad51Rpm = 100.0;
+    public static final double kVelocidad52Rpm = 100.0;
+
+    public static final double kKpVelocidad51 = 0.0002;
+    public static final double kKpVelocidad52 = 0.0002;
+    public static final double kKvVelocidad = 0.0021; // Voltios por RPM; ajustar.
+    public static final double kKpPosicion51 = 0.005;
+    public static final double kKpPosicion52 = 0.005;
+
+    /** Salida máxima del motor (0.15 = 15%). */
+    public static final double kSalidaMaxima = 0.15;
+    public static final int kLimiteCorrienteA = 20;
   }
 
   public static final class NeoMotorConstants {
