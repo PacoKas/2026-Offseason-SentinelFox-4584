@@ -95,8 +95,8 @@ public final class Constants {
     public static final int kMotor52CanId = 52;
 
     // RPM de la flecha del motor, sin aplicar reducción.
-    public static final double kVelocidad51Rpm = 100.0;
-    public static final double kVelocidad52Rpm = 100.0;
+    public static final double kVelocidad51Rpm = 150.0;
+    public static final double kVelocidad52Rpm = 300.0;
 
     public static final double kKpVelocidad51 = 0.0002;
     public static final double kKpVelocidad52 = 0.0002;
