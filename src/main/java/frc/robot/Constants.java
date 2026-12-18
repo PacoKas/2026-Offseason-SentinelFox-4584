@@ -84,10 +84,8 @@ public final class Constants {
   }
 
   public static final class OIConstants {
-    /** Control 0: Xbox del driver (swerve). */
+    /** Control 0: el único Xbox, maneja swerve y motores 51/52. */
     public static final int kDriverControllerPort = 0;
-    /** Control 1: Xbox del operador (motores 51 y 52). */
-    public static final int kOperatorControllerPort = 1;
     public static final double kDriveDeadband = 0.05;
   }
 

@@ -29,15 +29,13 @@ public class RobotContainer {
       new EjeSubsystem(
           "CAN52", EjeConstants.kMotor52CanId, EjeConstants.kKpVelocidad52, EjeConstants.kKpPosicion52);
 
-  // Controles
+  // Control (todo el robot se maneja con un solo Xbox en el puerto 0)
   private final CommandXboxController m_driverController =
       new CommandXboxController(OIConstants.kDriverControllerPort);
-  private final CommandXboxController m_operatorController =
-      new CommandXboxController(OIConstants.kOperatorControllerPort);
 
   public RobotContainer() {
-    configureDriverBindings();
-    configureOperatorBindings();
+    configureDriveBindings();
+    configureEjeBindings();
 
     // Comando por defecto del drivetrain: manejar con los sticks, relativo a la cancha.
     // Los signos negativos son porque en el Xbox "adelante" y "izquierda" dan valores negativos.
@@ -52,24 +50,24 @@ public class RobotContainer {
             m_robotDrive));
   }
 
-  /** Control 0 (Xbox): swerve. */
-  private void configureDriverBindings() {
+  /** Swerve: sticks (comando por defecto), RB y Start. */
+  private void configureDriveBindings() {
     // Bumper derecho (mantener): ruedas en X para que no te empujen
     m_driverController.rightBumper().whileTrue(new RunCommand(m_robotDrive::setX, m_robotDrive));
 
-    // X: reinicia el heading (el frente del robot pasa a ser "adelante")
-    m_driverController.x().onTrue(new InstantCommand(m_robotDrive::zeroHeading, m_robotDrive));
+    // Start: reinicia el heading (el frente del robot pasa a ser "adelante")
+    m_driverController.start().onTrue(new InstantCommand(m_robotDrive::zeroHeading, m_robotDrive));
   }
 
   /**
-   * Control 1 (Xbox): motores 52 (A/Y) y 51 (X/B). Mientras aprietas el botón gira; al soltarlo se
-   * queda retenido. Si aprietas los dos botones de un mismo eje, se cancelan y se queda retenido.
+   * Motores 52 (A/Y) y 51 (X/B). Mientras aprietas el botón gira; al soltarlo se queda retenido. Si
+   * aprietas los dos botones de un mismo eje, se cancelan y se queda retenido.
    */
-  private void configureOperatorBindings() {
-    var a = m_operatorController.a();
-    var b = m_operatorController.b();
-    var x = m_operatorController.x();
-    var y = m_operatorController.y();
+  private void configureEjeBindings() {
+    var a = m_driverController.a();
+    var b = m_driverController.b();
+    var x = m_driverController.x();
+    var y = m_driverController.y();
 
     // Motor 52: A hacia un lado, Y hacia el otro
     a.and(y.negate()).whileTrue(m_eje52.moverCommand(EjeConstants.kVelocidad52Rpm));
