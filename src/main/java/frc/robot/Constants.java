@@ -21,7 +21,7 @@ public final class Constants {
     public static final double kPhysicalMaxSpeedMetersPerSecond = 4.8;
 
     /** Limitador para que el driver no maneje al 100%. */
-    public static final double kDriverSpeedLimit = 0.9;
+    public static final double kDriverSpeedLimit =0.5;
 
     /** Velocidad máxima permitida = física * limitador. */
     public static final double kMaxSpeedMetersPerSecond =

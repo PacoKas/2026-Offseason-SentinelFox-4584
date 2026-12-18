@@ -4,6 +4,7 @@
 
 package frc.robot;
 
+import com.revrobotics.util.StatusLogger;
 import edu.wpi.first.wpilibj.RobotController;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -25,6 +26,11 @@ public class Robot extends TimedRobot {
    * initialization code.
    */
   public Robot() {
+    // REVLib graba un log (.revlog) en la memoria interna del roboRIO por defecto. Nuestro roboRIO
+    // anda con muy poca RAM libre (~3 MB) y los logs del Driver Station lo marcaban; lo apagamos
+    // para liberar memoria y escrituras. Si algún día se necesita, se puede usar StatusLogger.start().
+    StatusLogger.disableAutoLogging();
+
     // Instantiate our RobotContainer.  This will perform all our button bindings, and put our
     // autonomous chooser on the dashboard.
     m_robotContainer = new RobotContainer();
